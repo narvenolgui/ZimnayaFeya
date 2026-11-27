@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102f46">
+<title>Зимняя фея — Серебряная тропа</title>
+<style>
+:root{
+--deep:#102f46;--night:#173e54;--ice:#e7f7f8;--paper:#fff;
+--teal:#168b92;--cyan:#78d5dc;--gold:#f2bc45;--coral:#dc6b67;
+--ink:#203f50;--muted:#617985;--line:#c4dfe2;--ok:#318b65
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:var(--deep)}
+body{font:16px/1.5 "Trebuchet MS",Arial,sans-serif;color:var(--ink);overflow-x:hidden}
+button,input{font:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+[hidden]{display:none!important}
+.screen{display:none;min-height:100dvh}
+.screen.active{display:block}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.1}
+.primary,.secondary,.ghost{
+min-height:52px;padding:12px 22px;border:0;border-radius:16px;font-weight:800
+}
+.primary{background:var(--gold);color:var(--deep)}
+.secondary{background:var(--teal);color:#fff}
+.ghost{color:inherit;background:transparent;border:1px solid currentColor}
+.icon-btn{
+width:48px;height:48px;border-radius:50%;border:1px solid #ffffff55;
+background:#102f46cc;color:#fff;font-size:22px
+}
+#home{
+color:#fff;text-align:center;
+background:
+radial-gradient(circle at 50% 20%,#6ab5c855,transparent 35%),
+linear-gradient(180deg,#163b59,#102f46 65%,#081e30)
+}
+.home-inner{
+min-height:100dvh;max-width:760px;margin:auto;padding:50px 22px;
+display:flex;flex-direction:column;align-items:center;justify-content:center
+}
+.fairy{font-size:100px;filter:drop-shadow(0 8px 20px #7edbe8)}
+.kicker{color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:.15em}
+#home h1{font-size:clamp(48px,12vw,82px);margin:12px 0}
+.subtitle{font:26px Georgia,serif;color:var(--gold);margin-bottom:20px}
+.home-copy{max-width:570px;font-size:18px}
+.author{margin:22px 0;color:#fff}
+.author strong{display:block;color:var(--gold);font-size:18px}
+.note{margin-top:15px;color:var(--cyan);font-size:13px}
+#map{color:#fff;padding-bottom:30px}
+.map-head{
+padding:24px 18px 35px;text-align:center;
+background:linear-gradient(180deg,#245673,#102f46)
+}
+.map-head h1{font-size:38px;margin:15px 0 5px}
+.map-body{max-width:950px;margin:auto;padding:22px 14px}
+.progress{height:12px;background:#ffffff22;border-radius:20px;overflow:hidden}
+.progress>i{display:block;height:100%;background:var(--gold);transition:.3s}
+#progress-text{text-align:center;margin:8px 0 20px;color:var(--cyan)}
+.level-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.level-node{
+min-height:100px;padding:10px 5px;border:1px solid #ffffff33;border-radius:18px;
+background:#ffffff0d;color:#fff
+}
+.level-node.current{border:2px solid var(--gold)}
+.level-node.done{background:#318b6533}
+.level-node b,.level-node span,.level-node small{display:block}
+.level-node b{font-size:25px}
+.level-node span{font-size:11px;margin:5px 0}
+.level-node small{font-size:10px;color:var(--gold)}
+.map-actions{text-align:center;margin-top:22px}
+#game{background:var(--ice);padding-bottom:35px}
+.game-head{
+position:sticky;top:0;z-index:10;padding:10px 12px;
+display:grid;grid-template-columns:48px 1fr 48px;gap:8px;align-items:center;
+background:#102f46f5;color:#fff
+}
+.game-head div{text-align:center}
+.game-head strong,.game-head small{display:block}
+.game-head small{color:var(--cyan)}
+.game-main{max-width:900px;margin:auto;padding:18px 12px}
+.companion{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.companion .animal{
+flex:0 0 76px;width:76px;height:76px;display:grid;place-items:center;
+border-radius:50%;background:#fff;font-size:43px;box-shadow:0 6px 20px #173e5422
+}
+.speech{background:#fff;padding:14px;border-radius:5px 20px 20px 20px}
+.level-title{font-size:clamp(30px,7vw,43px);color:var(--night)}
+.skill{
+margin:5px 0 16px;color:var(--teal);font-size:12px;
+font-weight:900;text-transform:uppercase
+}
+.card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:18px}
+.instruction{font-size:18px;font-weight:900;margin-bottom:15px;color:var(--night)}
+.hint{color:var(--muted);font-size:14px;margin:12px 0}
+.feedback{min-height:30px;margin-top:12px;font-weight:900}
+.feedback.ok{color:var(--ok)}
+.feedback.bad{color:var(--coral)}
+.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.option{
+min-height:60px;padding:12px;border:2px solid var(--line);border-radius:16px;
+background:#fff;color:var(--ink);font-weight:900
+}
+.option.correct{border-color:var(--ok);background:#e2f6e9}
+.option.wrong{border-color:var(--coral);background:#fff0ed}
+.choice-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.choice{
+position:relative;min-height:95px;padding:8px;border:2px solid var(--line);
+border-radius:16px;background:#fff;color:var(--ink)
+}
+.choice.selected{border-color:var(--teal);background:#dff4f4}
+.choice.correct{border-color:var(--ok);background:#e2f6e9}
+.task-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.paw{display:inline-block;font-size:43px;line-height:1}
+.paw.right{transform:rotate(90deg)}
+.paw.left{transform:rotate(-90deg)}
+.track-direction{position:absolute;right:7px;bottom:3px;font-size:27px;font-weight:900}
+.shape{font-size:40px}
+.sequence{display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:14px 0}
+.sequence-item{
+position:relative;width:70px;height:76px;display:grid;place-items:center;
+border:1px solid var(--line);border-radius:14px;background:var(--ice)
+}
+.number-badge{
+position:absolute;right:4px;bottom:4px;width:26px;height:26px;border-radius:50%;
+display:grid;place-items:center;background:var(--night);color:#fff;font-size:12px
+}
+.signal{
+width:120px;height:120px;margin:20px auto;display:grid;place-items:center;
+border-radius:50%;background:var(--cyan);font-size:20px;font-weight:900
+}
+.signal.red{background:var(--coral);color:#fff}
+.signal.gold{background:var(--gold)}
+.syllable{
+display:inline-block;margin:3px;padding:8px 12px;border-radius:12px;
+background:var(--night);color:#fff;font-size:21px
+}
+.pattern{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:15px 0}
+.pattern-cell{
+height:64px;display:grid;place-items:center;border:1px solid var(--line);
+border-radius:10px;font-size:24px
+}
+.pattern-cell.missing{border:2px dashed var(--gold);background:#fff7dc}
+.crystal{
+display:inline-block;width:32px;height:48px;background:currentColor;
+clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)
+}
+.crystal.big{transform:scale(1.3)}
+.crystal.small{transform:scale(.72)}
+.crystal.gold{color:#e5ad2d}
+.crystal.teal{color:#198b91}
+.crystal.violet{color:#7c68a6}
+canvas{
+display:block;width:100%;background:#f6fcfc;border:2px solid var(--line);
+border-radius:16px;touch-action:none;user-select:none
+}
+.draw-canvas{height:190px}
+.route-canvas{height:420px}
+.dual-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dual-grid canvas{height:310px}
+.dual-side{text-align:center;font-weight:900}
+.switch{display:block;margin:12px 0}
+.switch input{width:22px;height:22px;vertical-align:middle}
+.corner{
+display:inline-block;width:60px;height:60px;
+border-left:14px solid #7c68a6;border-top:14px solid #7c68a6;
+position:relative;transform-origin:center
+}
+.corner:after{
+content:"";position:absolute;width:14px;height:14px;border-radius:50%;
+background:var(--gold);top:-14px;right:-14px
+}
+.corner-wrap{width:82px;height:82px;display:grid;place-items:center}
+.sample{
+display:flex;align-items:center;justify-content:center;gap:18px;
+padding:12px;margin-bottom:18px;border-radius:16px;background:var(--ice)
+}
+.seed-row{display:flex;justify-content:center;align-items:center;gap:10px;min-height:130px}
+.seed{
+border:0;border-radius:50%;width:48px;height:60px;background:var(--gold)
+}
+.number-row{display:flex;justify-content:center;gap:7px;margin:12px 0}
+.number-cell{
+width:48px;height:50px;display:grid;place-items:center;border:2px solid var(--line);
+border-radius:11px;background:#fff;font-size:22px;font-weight:900
+}
+.number-cell.blank{color:var(--teal);border-color:var(--teal)}
+.rhythm{min-height:80px;display:flex;align-items:center;justify-content:center;gap:12px}
+.short{width:30px;height:30px;border-radius:50%;background:var(--teal)}
+.long{width:64px;height:22px;border-radius:12px;background:var(--gold)}
+.category{
+padding:25px 10px;margin-bottom:15px;border-radius:18px;background:var(--ice);
+text-align:center;font:32px Georgia,serif;color:var(--night)
+}
+.word-inputs{display:grid;gap:12px}
+.word-inputs label{font-weight:900}
+.word-inputs input{
+display:block;width:100%;min-height:50px;margin-top:4px;padding:8px 12px;
+border:2px solid var(--line);border-radius:12px
+}
+.hat{
+position:relative;display:inline-block;width:68px;height:56px;margin-top:15px;
+border-radius:34px 34px 8px 8px;background:var(--teal)
+}
+.hat:after{
+content:"";position:absolute;left:-5px;right:-5px;bottom:-5px;height:12px;
+border-radius:8px;background:var(--night)
+}
+.hat.stripe{background:repeating-linear-gradient(0deg,var(--teal) 0 10px,var(--gold) 10px 16px)}
+.hat.pom:before{
+content:"";position:absolute;left:21px;top:-21px;width:26px;height:26px;
+border-radius:50%;background:var(--coral)
+}
+.balance-row{
+display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;
+padding:12px 0;border-bottom:1px solid var(--line)
+}
+.counter button{
+width:42px;height:42px;margin:3px;border:0;border-radius:50%;
+background:var(--night);color:#fff;font-size:22px
+}
+.mini-crystal{
+display:inline-block;width:18px;height:27px;margin:2px;background:var(--teal);
+clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)
+}
+.perspective{
+position:relative;height:210px;margin-bottom:15px;border-radius:18px;
+background:var(--ice);overflow:hidden
+}
+.perspective .person{position:absolute;left:42%;top:45px;font-size:80px}
+.lantern{position:absolute;top:75px;font-size:55px}
+.lantern.left{left:12%}
+.lantern.right{right:12%}
+.hanoi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;min-height:260px}
+.peg{
+height:250px;padding-bottom:15px;border:0;background:#e9f5f6;
+display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-start
+}
+.peg.selected{background:#fff1c5}
+.disk{height:36px;margin-top:4px;border-radius:10px}
+.disk-0{width:45%;background:var(--gold)}
+.disk-1{width:67%;background:var(--coral)}
+.disk-2{width:88%;background:var(--teal)}
+.error-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.error-card{
+min-height:140px;padding:10px;border:2px solid var(--line);border-radius:16px;
+display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px
+}
+.error-card.found{border-color:var(--ok);background:#e2f6e9}
+.overlay{
+position:fixed;inset:0;z-index:50;padding:20px;display:grid;place-items:center;
+background:#081e30dd
+}
+.modal{
+width:min(520px,100%);max-height:90dvh;overflow:auto;padding:26px;
+border-radius:25px;background:#fff;text-align:center
+}
+.modal h2{font-size:34px;color:var(--night);margin-bottom:12px}
+.modal p{margin-bottom:15px}
+.stars{font-size:40px;color:var(--gold);letter-spacing:5px;margin:12px}
+.modal-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+#final{
+color:#fff;background:linear-gradient(180deg,#315e78,#102f46 55%,#081e30);
+padding:45px 18px
+}
+.final-inner{max-width:720px;margin:auto;text-align:center}
+.final-inner h1{font-size:clamp(38px,9vw,62px);color:var(--gold);margin:15px 0}
+.certificate{
+position:relative;margin:28px auto 15px;padding:28px 22px;max-width:620px;
+border:5px double var(--gold);border-radius:25px;background:#fff;color:var(--night);
+box-shadow:0 20px 60px #0005
+.certificate .cert-fairy{font-size:75px}
+.certificate h2{font-size:38px;margin:8px 0}
+.certificate .cert-sub{color:#b35570;font-weight:900;letter-spacing:.08em}
+.certificate .cert-name{
+display:block;width:90%;margin:25px auto 15px;padding:8px;border:0;
+border-bottom:2px solid var(--night);text-align:center;
+font:26px Georgia,serif;color:var(--night)
+}
+.cert-skills{margin:20px 0;padding:18px;border-radius:15px;background:var(--ice)}
+.cert-author{margin-top:20px;font-size:14px}
+.cert-animals{display:flex;justify-content:space-between;font-size:45px}
+@media(min-width:650px){
+.level-grid{grid-template-columns:repeat(5,1fr)}
+.options{grid-template-columns:repeat(3,minmax(0,1fr))}
+.choice-grid{grid-template-columns:repeat(4,1fr)}
+.error-grid{grid-template-columns:repeat(4,1fr)}
+.card{padding:25px}
+}
+@media(max-width:380px){
+.number-cell{width:42px}
+.level-grid{gap:7px}
+.level-node{min-height:90px}
+}
+@page{size:A4;margin:12mm}
+@media print{
+body *{visibility:hidden}
+.certificate,.certificate *{visibility:visible}
+.certificate{position:absolute;left:0;top:0;width:100%;box-shadow:none}
+.certificate-actions{display:none}
+}
+</style>
+</head>
+<body>
+
+<section id="home" class="screen active">
+<div class="home-inner">
+<div class="fairy">🧚</div>
+<div class="kicker">СЕНСОРНЫЙ НЕЙРОКВЕСТ · 5–7 ЛЕТ</div>
+<h1>Зимняя фея</h1>
+<div class="subtitle">Серебряная тропа</div>
+<p class="home-copy">Помоги фее Снежане зажечь звёздную башню. Тебя ждут 20 испытаний и волшебные линии, которые можно вести двумя руками.</p>
+<p class="author"><strong>Сличная Ольга Сергеевна</strong>нейропсихолог центра развития речи АиБ</p>
+<button class="primary" id="start-btn">Начать путешествие</button>
+<p class="note" id="save-note">Прогресс сохраняется на этом устройстве</p>
+</div>
+</section>
+
+<section id="map" class="screen">
+<div class="map-head">
+<button class="icon-btn" id="map-home" aria-label="На главную">←</button>
+<button class="icon-btn sound" aria-label="Звук">🔊</button>
+<h1>Серебряная тропа</h1>
+<p>Выбери открытое испытание</p>
+</div>
+<div class="map-body">
+<div class="progress"><i id="progress-fill"></i></div>
+<p id="progress-text"></p>
+<div class="level-grid" id="level-grid"></div>
+<div class="map-actions"><button class="ghost" id="reset">Сбросить прогресс</button></div>
+</div>
+</section>
+
+<section id="game" class="screen">
+<header class="game-head">
+<button class="icon-btn" id="game-map" aria-label="Карта">←</button>
+<div><strong id="game-title"></strong><small id="game-step"></small></div>
+<button class="icon-btn" id="pause" aria-label="Пауза">Ⅱ</button>
+</header>
+<main class="game-main">
+<div class="companion"><div class="animal" id="animal"></div><div class="speech" id="speech"></div></div>
+<h1 class="level-title" id="level-title"></h1>
+<div class="skill" id="level-skill"></div>
+<div class="card" id="task"></div>
+</main>
+</section>
+
+<section id="final" class="screen">
+<div class="final-inner">
+<div class="fairy">🧚</div>
+<h1>Рассвет зажёгся для всех!</h1>
+<p>Ты прошёл все 20 испытаний и открыл Серебряную тропу.</p>
+<div class="certificate">
+<div class="cert-animals"><span>⭐</span><span>⭐</span></div>
+<div class="cert-fairy">🧚</div>
+<h2>ДИПЛОМ</h2>
+<div class="cert-sub">ПРОВОДНИКА ЗИМНЕЙ ФЕИ</div>
+<p>Этот диплом принадлежит</p>
+<input class="cert-name" id="child-name" maxlength="40" placeholder="Имя ребёнка">
+<strong>20 испытаний · Серебряная тропа открыта!</strong>
+<div class="cert-skills"><b>Я УМЕЮ</b><br><br>слушать · останавливаться · запоминать<br>планировать · переключаться · проверять</div>
+<p>Мой самый важный помощник: ____________</p>
+<p>Дата: __________ Взрослый: __________</p>
+<div class="cert-animals"><span>🦊</span><span>🐈</span></div>
+<p class="cert-author">Автор: нейропсихолог центра развития речи АиБ<br><strong>Сличная Ольга Сергеевна</strong></p>
+<div class="certificate-actions">
+<button class="secondary" id="print">Печать диплома</button>
+<button class="ghost" id="again">Пройти снова</button>
+</div>
+</div>
+</div>
+</section>
+
+<div class="overlay" id="complete" hidden>
+<div class="modal">
+<div style="font-size:70px">🧚</div>
+<h2>Участок открыт!</h2>
+<div class="stars" id="complete-stars"></div>
+<p id="complete-text"></p>
+<div class="modal-actions">
+<button class="primary" id="next">Дальше</button>
+<button class="secondary" id="replay">Повторить</button>
+<button class="ghost" id="complete-map">К карте</button>
+</div>
+</div>
+</div>
+
+<div class="overlay" id="pause-modal" hidden>
+<div class="modal">
+<h2>Нейропауза</h2>
+<p>Потянись, моргни, посмотри вдаль.</p>
+<div class="modal-actions">
+<button class="primary" id="resume">Продолжить</button>
+<button class="secondary" id="restart-level">Начать заново</button>
+</div>
+</div>
+</div>
+
+<script>
+(()=>{
+"use strict";
+
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const KEY="winterFairyCopyV1";
+const animals=["🦊","🦊","🐦","🐦","🦌","🦌","🐦","🐦","🐭","🐭","🦌","🦌","🐱","🐱","🦦","🦦","🦡","🦡","🐈","🐈"];
+
+const levels=[
+["tracks","Следы на развилке","Выбери только лисьи следы, идущие вправо.","Избирательное внимание"],
+["memory","Мост из шести досок","Запомни порядок знаков и восстанови его.","Зрительная память"],
+["signals","Сигнал «Стоп!»","Синий — шаг, красный — замри, золотой — хлопок.","Самоконтроль"],
+["syllables","Эхо из слогов","Послушай цепочку и выбери точное эхо.","Слуховая память"],
+["patterns","Ледяные ступени","Найди пропущенный кристалл и обведи его.","Сериация"],
+["rotation","Поверни кристалл","Найди повёрнутый знак, а не зеркальный.","Мысленное вращение"],
+["sounds","Одинаковые свисты","Послушай пару и сравни звуки.","Фонематический слух"],
+["seeds","Семена по порядку","Сначала от маленького к большому, потом наоборот.","Переключение"],
+["bilateral","Две стороны ущелья","Веди две линии двумя пальцами одновременно.","Двусторонняя координация"],
+["numbers","Пропавшие числа","Восстанови счёт вверх и вниз.","Числовая последовательность"],
+["rhythm","Колокольчики после метели","Послушай ритм и повтори его.","Слухомоторная память"],
+["categories","Ветки для слов","Разложи слова по группам.","Классификация"],
+["hats","Шапки с двумя признаками","Выбери шапки с помпоном и полоской.","Зрительный поиск"],
+["balance","Равновесие кристаллов","Дополни каждую пару до семи.","Состав числа"],
+["riddles","Три подсказки компаса","Выбери ответ, который подходит ко всем подсказкам.","Логическое мышление"],
+["perspective","Его правая сторона","Горностай смотрит на тебя. Найди его сторону.","Пространственная децентрация"],
+["hanoi","Перенеси башню","Не клади большую деталь на меньшую.","Планирование"],
+["route","Зажги фонари","Проведи маршрут по порядку и обойди трещины.","Маршрутное планирование"],
+["analogy","Поворот ключа","Найди точно такой же знак, как образец.","Зрительное сравнение"],
+["errors","Проверь сияние зари","Найди ошибку в каждом правиле.","Самоконтроль"]
+];
+
+let state={unlocked:1,stars:{},muted:false,name:""};
+try{
+const saved=JSON.parse(localStorage.getItem(KEY)||"null");
+if(saved)state={...state,...saved};
+}catch(e){}
+
+let current=0,errors=0,finished=false,cleanups=[];
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{
+a=[...a];
+for(let i=a.length-1;i>0;i--){
+const j=Math.floor(Math.random()*(i+1));
+[a[i],a[j]]=[a[j],a[i]];
+}
+return a;
+};
+
+function say(text){
+if(state.muted)return;
+if("speechSynthesis" in window){
+speechSynthesis.cancel();
+const u=new SpeechSynthesisUtterance(text);
+u.lang="ru-RU";
+u.rate=.82;
+speechSynthesis.speak(u);
+}
+}
+function beep(freq=500){
+if(state.muted)return;
+try{
+const C=window.AudioContext||window.webkitAudioContext;
+const ctx=new C(),o=ctx.createOscillator(),g=ctx.createGain();
+o.frequency.value=freq;
+g.gain.value=.08;
+o.connect(g).connect(ctx.destination);
+o.start();
+o.stop(ctx.currentTime+.12);
+}catch(e){}
+}
+function show(id){
+$$(".screen").forEach(x=>x.classList.toggle("active",x.id===id));
+window.scrollTo(0,0);
+if(id==="map")renderMap();
+if(id==="home")updateHome();
+}
+function updateHome(){
+const n=Object.keys(state.stars).length;
+$("#save-note").textContent=n?`Пройдено ${n} из 20 · прогресс сохранён`:"Прогресс сохраняется на этом устройстве";
+$("#start-btn").textContent=n?"Продолжить путешествие":"Начать путешествие";
+}
+function renderMap(){
+$("#level-grid").innerHTML=levels.map((l,i)=>{
+const done=state.stars[i]!=null,open=i<state.unlocked;
+return `<button class="level-node ${done?"done":open?"current":""}" data-level="${i}" ${open?"":"disabled"}>
+<b>${done?"✓":i+1}</b><span>${esc(l[1])}</span><small>${done?"★".repeat(state.stars[i]):open?"ОТКРЫТО":"ЗАКРЫТО"}</small></button>`;
+}).join("");
+$$("[data-level]").forEach(b=>b.onclick=()=>startLevel(+b.dataset.level));
+const n=Object.keys(state.stars).length;
+$("#progress-fill").style.width=n/20*100+"%";
+$("#progress-text").textContent=`${n} / 20`;
+}
+function cleanup(){
+cleanups.forEach(f=>{try{f()}catch(e){}});
+cleanups=[];
+if("speechSynthesis" in window)speechSynthesis.cancel();
+}
+function feedback(text,kind=""){
+const f=$("#task .feedback");
+if(f){f.textContent=text;f.className="feedback "+kind}
+}
+function mistake(text){
+errors++;
+beep(180);
+feedback(text,"bad");
+}
+function complete(text="Испытание пройдено!"){
+if(finished)return;
+finished=true;
+const stars=errors===0?3:errors<=2?2:1;
+state.stars[current]=Math.max(stars,state.stars[current]||0);
+state.unlocked=Math.max(state.unlocked,Math.min(20,current+2));
+save();
+beep(700);
+$("#complete-stars").textContent="★".repeat(stars)+"☆".repeat(3-stars);
+$("#complete-text").textContent=text;
+setTimeout(()=>$("#complete").hidden=false,300);
+}
+function startLevel(i){
+cleanup();
+current=i;
+errors=0;
+finished=false;
+$("#game-title").textContent=levels[i][1];
+$("#game-step").textContent=`ЭТАП ${i+1} / 20`;
+$("#animal").textContent=animals[i];
+$("#speech").textContent=levels[i][2];
+$("#level-title").textContent=levels[i][1];
+$("#level-skill").textContent="Тренируем: "+levels[i][3];
+$("#task").innerHTML="";
+$("#complete").hidden=true;
+show("game");
+exercises[levels[i][0]]($("#task"));
+}
+function checkButton(text="Проверить"){
+return `<div class="task-actions"><button class="primary check">${text}</button></div><div class="feedback"></div>`;
+}
+function corner(deg=0,mirror=false){
+return `<span class="corner-wrap"><span class="corner" style="transform:rotate(${deg}deg) scaleX(${mirror?-1:1})"></span></span>`;
+}
+function crystal(color,size){
+return `<span class="crystal ${color} ${size}"></span>`;
+}
+function hat(pom,stripe){
+return `<span class="hat ${pom?"pom":""} ${stripe?"stripe":""}"></span>`;
+}
+function multi(canvas,start,move,end){
+const active=new Map();
+const pos=e=>{
+const r=canvas.getBoundingClientRect();
+return{x:e.clientX-r.left,y:e.clientY-r.top};
+};
+const down=e=>{
+e.preventDefault();
+canvas.setPointerCapture(e.pointerId);
+const p=pos(e);
+active.set(e.pointerId,p);
+start(e.pointerId,p);
+};
+const mv=e=>{
+if(!active.has(e.pointerId))return;
+e.preventDefault();
+const p=pos(e);
+active.set(e.pointerId,p);
+move(e.pointerId,p);
+};
+const up=e=>{
+if(!active.has(e.pointerId))return;
+active.delete(e.pointerId);
+if(end)end(e.pointerId);
+};
+canvas.addEventListener("pointerdown",down);
+canvas.addEventListener("pointermove",mv);
+canvas.addEventListener("pointerup",up);
+canvas.addEventListener("pointercancel",up);
+cleanups.push(()=>{
+canvas.removeEventListener("pointerdown",down);
+canvas.removeEventListener("pointermove",mv);
+canvas.removeEventListener("pointerup",up);
+canvas.removeEventListener("pointercancel",up);
+});
+}
+function fit(canvas,draw){
+const resize=()=>{
+canvas.width=canvas.clientWidth;
+canvas.height=canvas.clientHeight;
+draw(canvas.getContext("2d"),canvas.width,canvas.height);
+};
+resize();
+window.addEventListener("resize",resize);
+cleanups.push(()=>window.removeEventListener("resize",resize));
+return resize;
+}
+
+const exercises={};
+
+/* 1 */
+exercises.tracks=root=>{
+const items=[["fox","right"],["mouse","right"],["fox","left"],["fox","right"],["fox","left"],["fox","right"],["mouse","left"],["fox","right"],["mouse","right"],["fox","left"],["fox","right"],["mouse","left"]];
+const targets=[0,3,5,7,10],selected=new Set();
+root.innerHTML=`<div class="instruction">Выбери ровно 5 лисьих следов, которые идут ВПРАВО.</div>
+<div class="choice-grid">${items.map((v,i)=>`<button class="choice track" data-i="${i}">
+<span class="paw ${v[1]}" style="color:${v[0]==="fox"?"#168b92":"#72838a"}">🐾</span>
+<span class="track-direction">${v[1]==="right"?"→":"←"}</span></button>`).join("")}</div>
+<p class="hint">Носы следов и стрелки показывают направление.</p>${checkButton("Проверить следы")}`;
+$$(".track",root).forEach(b=>b.onclick=()=>{
+const i=+b.dataset.i;
+selected.has(i)?selected.delete(i):selected.add(i);
+b.classList.toggle("selected",selected.has(i));
+});
+$(".check",root).onclick=()=>{
+if(selected.size===5&&targets.every(i=>selected.has(i)))complete("Все лисьи следы найдены!");
+else mistake("Проверь цвет следа и направление стрелки.");
+};
+};
+
+/* 2 */
+exercises.memory=root=>{
+const seq=["★","●","◆","❄","▲","■"],mixed=[3,0,5,1,4,2],assigned=Array(6).fill(0);
+root.innerHTML=`<div class="instruction">Запомни порядок. Затем нажимай на доски: число будет меняться от 1 до 6.</div>
+<div id="sample"><b>Образец · <span id="count">8</span> секунд</b>
+<div class="sequence">${seq.map((s,i)=>`<div class="sequence-item"><span class="shape">${s}</span><small>${i+1}</small></div>`).join("")}</div></div>
+<div id="work" hidden><div class="sequence">${mixed.map((s,i)=>`<button class="sequence-item memory-tile" data-i="${i}"><span class="shape">${seq[s]}</span><span class="number-badge">–</span></button>`).join("")}</div>
+${checkButton("Собрать мост")}</div>`;
+let count=8;
+const timer=setInterval(()=>{
+count--;
+$("#count").textContent=count;
+if(count<=0){
+clearInterval(timer);
+$("#sample").hidden=true;
+$("#work").hidden=false;
+$$(".memory-tile",root).forEach(b=>b.onclick=()=>{
+const i=+b.dataset.i;
+assigned[i]=assigned[i]%6+1;
+$(".number-badge",b).textContent=assigned[i];
+});
+$(".check",root).onclick=()=>{
+if(mixed.every((s,i)=>assigned[i]===s+1))complete("Мост собран!");
+else mistake("Проверь порядок ещё раз.");
+};
+}
+},1000);
+cleanups.push(()=>clearInterval(timer));
+};
+
+/* 3 */
+exercises.signals=root=>{
+const seq=["blue","gold","blue","red","blue","gold","blue","blue","red","gold","blue","red"];
+const labels={blue:"ШАГ",red:"СТОП",gold:"ХЛОПОК"};
+let pos=0;
+root.innerHTML=`<div class="instruction">Выполни действие по сигналу.</div>
+<div class="signal" id="signal"></div>
+<div class="options"><button class="option" data-a="blue">Шаг</button><button class="option" data-a="red">Замираю</button><button class="option" data-a="gold">Хлопаю</button></div>
+<div class="feedback"></div>`;
+const show=()=>{
+const s=seq[pos],el=$("#signal",root);
+el.textContent=labels[s];
+el.className="signal "+(s==="red"?"red":s==="gold"?"gold":"");
+};
+$$("[data-a]",root).forEach(b=>b.onclick=()=>{
+if(b.dataset.a!==seq[pos])return mistake("Сейчас другой сигнал.");
+pos++;
+beep();
+if(pos===seq.length)complete("Все сигналы выполнены верно!");
+else show();
+});
+show();
+};
+
+/* 4 */
+exercises.syllables=root=>{
+const rounds=[
+["сне го вик",["СНЕ","ГО","ВИК"]],
+["зим ня я",["ЗИМ","НЯ","Я"]],
+["со ло вей",["СО","ЛО","ВЕЙ"]],
+["се реб ро",["СЕ","РЕБ","РО"]]
+];
+let idx=0;
+root.innerHTML=`<div class="instruction">Слушай и выбирай точную цепочку.</div>
+<button class="secondary" id="listen">Послушать</button>
+<p id="chain-number"></p><div class="options" id="chains"></div><div class="feedback"></div>`;
+const render=()=>{
+const r=rounds[idx];
+$("#chain-number",root).textContent=`Цепочка ${idx+1} / 4`;
+const opts=shuffle([r[1],[...r[1]].reverse(),[r[1][1],r[1][0],r[1][2]]]);
+$("#chains",root).innerHTML=opts.map(o=>`<button class="option" data-chain="${o.join("-")}">${o.map(x=>`<span class="syllable">${x}</span>`).join("")}</button>`).join("");
+$$("[data-chain]",root).forEach(b=>b.onclick=()=>{
+if(b.dataset.chain!==r[1].join("-"))return mistake("Порядок слогов другой.");
+idx++;
+if(idx===4)complete("Все слоговые цепочки повторены!");
+else render();
+});
+say(r[0]);
+};
+$("#listen",root).onclick=()=>say(rounds[idx][0]);
+render();
+};
+
+/* 5 */
+exercises.patterns=root=>{
+const rows=[
+{cells:[["teal","small"],["gold","big"],["teal","small"],["gold","big"],["teal","small"],["gold","big"]],missing:3,answer:["gold","big"]},
+{cells:[["violet","big"],["gold","small"],["violet","big"],["gold","small"],["violet","big"],["gold","small"]],missing:4,answer:["violet","big"]},
+{cells:[["gold","small"],["teal","small"],["gold","big"],["teal","small"],["gold","big"],["gold","big"]],missing:5,answer:["gold","big"]}
+];
+let idx=0,selected,length=0,strokes=[],stroke=null;
+const render=()=>{
+length=0;strokes=[];
+const r=rows[idx],opts=[r.answer,[r.answer[0]==="violet"?"teal":r.answer[0]==="teal"?"gold":"teal",r.answer[1]],[r.answer[0],r.answer[1]==="big"?"small":"big"]];
+root.innerHTML=`<div class="instruction">Ряд ${idx+1} / 3. Найди пропущенный кристалл.</div>
+<div class="pattern">${r.cells.map((v,i)=>`<div class="pattern-cell ${i===r.missing?"missing":""}">${i===r.missing?"?":crystal(v[0],v[1])}</div>`).join("")}</div>
+<div class="options">${opts.map(v=>`<button class="option" data-choice="${v.join(",")}">${crystal(v[0],v[1])}<br>${v[1]==="big"?"большой":"маленький"}</button>`).join("")}</div>
+<div id="draw"></div><div class="feedback"></div>`;
+$$("[data-choice]",root).forEach(b=>b.onclick=()=>{
+const val=b.dataset.choice.split(",");
+if(val.join()!==r.answer.join())return mistake("Проверь цвет и размер.");
+$$("[data-choice]",root).forEach(x=>x.disabled=true);
+selected=val;
+makeDraw();
+});
+};
+const makeDraw=()=>{
+$("#draw",root).innerHTML=`<p class="hint">Теперь обведи кристалл пальцем.</p>
+<canvas class="draw-canvas"></canvas>
+<div class="task-actions"><button class="secondary" id="clear">Очистить</button><button class="primary" id="ready">Кристалл готов</button></div>`;
+const c=$("canvas",root);
+const redraw=fit(c,(ctx,w,h)=>{
+ctx.clearRect(0,0,w,h);
+ctx.strokeStyle="#9fcbd0";ctx.lineWidth=3;ctx.setLineDash([7,7]);
+ctx.beginPath();
+ctx.moveTo(w/2,h/2-60);ctx.lineTo(w/2+40,h/2);ctx.lineTo(w/2,h/2+60);ctx.lineTo(w/2-40,h/2);ctx.closePath();ctx.stroke();
+ctx.setLineDash([]);ctx.lineWidth=7;ctx.lineCap="round";
+ctx.strokeStyle=selected[0]==="gold"?"#dba72e":selected[0]==="violet"?"#7667a8":"#258b91";
+strokes.forEach(s=>{
+if(s.length<2)return;
+ctx.beginPath();ctx.moveTo(s[0].x,s[0].y);
+s.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));ctx.stroke();
+});
+});
+multi(c,(id,p)=>{stroke=[p];strokes.push(stroke)},(id,p)=>{
+if(!stroke)return;
+const last=stroke.at(-1);
+length+=Math.hypot(p.x-last.x,p.y-last.y);
+stroke.push(p);redraw();
+},()=>stroke=null);
+$("#clear",root).onclick=()=>{strokes=[];length=0;redraw()};
+$("#ready",root).onclick=()=>{
+if(length<80)return mistake("Проведи более длинную линию по контуру.");
+idx++;
+if(idx===3)complete("Все ледяные ступени восстановлены!");
+else render();
+};
+};
+render();
+};
+
+/* 6 */
+exercises.rotation=root=>{
+const rounds=[{base:0,answer:90},{base:90,answer:270},{base:180,answer:0}];
+let idx=0;
+const render=()=>{
+const r=rounds[idx],opts=shuffle([{deg:r.answer,ok:true},{deg:(r.answer+90)%360},{deg:r.answer,m:true}]);
+root.innerHTML=`<div class="instruction">Карточка ${idx+1} / 3. Найди тот же знак после поворота.</div>
+<div class="sample"><b>Образец:</b>${corner(r.base)}</div>
+<div class="choice-grid">${opts.map(o=>`<button class="choice rotation-option" data-ok="${!!o.ok}">${corner(o.deg,o.m)}</button>`).join("")}</div>
+<p class="hint">Следи за золотой точкой.</p><div class="feedback"></div>`;
+$$(".rotation-option",root).forEach(b=>b.onclick=()=>{
+if(b.dataset.ok!=="true")return mistake("Это другое положение или зеркальное отражение.");
+idx++;
+if(idx===3)complete("Все повороты найдены!");
+else render();
+});
+};
+render();
+};
+
+/* 7 */
+exercises.sounds=root=>{
+const pairs=[["ла","ла",true],["шу","су",false],["снег","снег",true],["мост","морст",false],["ки","ки",true],["ра","ро",false]];
+let idx=0;
+const render=()=>{
+const p=pairs[idx];
+root.innerHTML=`<div class="instruction">Пара ${idx+1} / 6. Послушай и сравни.</div>
+<button class="secondary" id="listen-pair">Послушать пару</button>
+<div class="options"><button class="option" data-same="true">= Одинаково</button><button class="option" data-same="false">≠ Разное</button></div><div class="feedback"></div>`;
+$("#listen-pair",root).onclick=()=>say(`${p[0]}, ${p[1]}`);
+$$("[data-same]",root).forEach(b=>b.onclick=()=>{
+if((b.dataset.same==="true")!==p[2])return mistake("Послушай ещё раз.");
+idx++;
+if(idx===pairs.length)complete("Все пары различены верно!");
+else render();
+});
+say(`${p[0]}, ${p[1]}`);
+};
+render();
+};
+
+/* 8 */
+exercises.seeds=root=>{
+const sizes=[26,36,46,56,66];
+let round=0,expected=0;
+const render=()=>{
+expected=0;
+const asc=round===0;
+root.innerHTML=`<div class="instruction">Нажимай семена ${asc?"ОТ МАЛЕНЬКОГО К БОЛЬШОМУ":"ОТ БОЛЬШОГО К МАЛЕНЬКОМУ"}.</div>
+<div class="seed-row">${shuffle([0,1,2,3,4]).map(s=>`<button class="seed" data-size="${s}" style="width:${sizes[s]}px;height:${sizes[s]+12}px"></button>`).join("")}</div>
+<div class="feedback"></div>`;
+$$(".seed",root).forEach(b=>b.onclick=()=>{
+const s=+b.dataset.size,target=asc?expected:4-expected;
+if(s!==target)return mistake("Сравни размеры оставшихся семян.");
+b.disabled=true;
+expected++;
+if(expected===5){
+round++;
+if(round===2)complete("Оба правила выполнены!");
+else setTimeout(render,650);
+}
+});
+};
+render();
+};
+
+/* 9 */
+exercises.bilateral=root=>{
+root.innerHTML=`<div class="instruction">Веди обе линии от золотого круга к звезде двумя пальцами.</div>
+<label class="switch"><input type="checkbox" id="sequential"> Режим «по очереди»</label>
+<div class="dual-grid">
+<div class="dual-side">ЛЕВАЯ<canvas id="left-path"></canvas></div>
+<div class="dual-side">ПРАВАЯ<canvas id="right-path"></canvas></div>
+</div><div class="feedback"></div>`;
+let sequential=false;
+$("#sequential",root).onchange=e=>sequential=e.target.checked;
+const configs=[
+{id:"left-path",points:[[.16,.9],[.78,.76],[.18,.61],[.78,.46],[.18,.31],[.78,.15]],color:"#168b92"},
+{id:"right-path",points:[[.16,.9],[.48,.9],[.48,.73],[.76,.73],[.76,.55],[.48,.55],[.48,.36],[.78,.36],[.78,.15]],color:"#d5a332"}
+];
+const active=new Set();
+const sides=configs.map(cfg=>({cfg,progress:0,active:null,canvas:$("#"+cfg.id,root),points:[]}));
+sides.forEach(side=>{
+const redraw=fit(side.canvas,(ctx,w,h)=>{
+side.points=side.cfg.points.map(p=>({x:p[0]*w,y:p[1]*h}));
+ctx.clearRect(0,0,w,h);
+ctx.strokeStyle="#b6d7db";ctx.lineWidth=12;ctx.setLineDash([3,14]);
+ctx.beginPath();ctx.moveTo(side.points[0].x,side.points[0].y);
+side.points.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));ctx.stroke();
+ctx.setLineDash([]);
+ctx.fillStyle="#d5a332";ctx.beginPath();ctx.arc(side.points[0].x,side.points[0].y,13,0,7);ctx.fill();
+ctx.font="26px serif";ctx.fillText("★",side.points.at(-1).x-12,side.points.at(-1).y+8);
+ctx.fillStyle=side.cfg.color;ctx.font="bold 16px sans-serif";
+ctx.fillText(Math.round(side.progress/(side.points.length-1)*100)+"%",12,24);
+});
+multi(side.canvas,(id,p)=>{
+if(Math.hypot(p.x-side.points[side.progress].x,p.y-side.points[side.progress].y)>60){
+feedback("Начни с золотого круга.","bad");return;
+}
+active.add(id);side.active=id;
+},(id,p)=>{
+if(side.active!==id)return;
+if(!sequential&&active.size<2)return;
+let next=side.progress+1;
+while(next<side.points.length&&Math.hypot(p.x-side.points[next].x,p.y-side.points[next].y)<58){
+side.progress=next;next++;
+}
+redraw();
+if(sides.every(s=>s.progress>=s.points.length-1))complete("Обе линии пройдены согласованно!");
+},id=>{
+active.delete(id);
+if(side.active===id)side.active=null;
+});
+});
+};
+
+/* 10 */
+exercises.numbers=root=>{
+const rows=[[1,2,null,4,5],[10,9,null,7,6],[3,4,5,null,7],[8,7,6,null,4]];
+const expected=[[1,2,3,4,5],[10,9,8,7,6],[3,4,5,6,7],[8,7,6,5,4]];
+root.innerHTML=`<div class="instruction">Нажимай на пустые клетки и восстанови числа.</div>
+${rows.map((r,ri)=>`<div class="number-row">${r.map((n,ci)=>n===null?`<button class="number-cell blank" data-r="${ri}" data-c="${ci}" data-v="0">–</button>`:`<span class="number-cell">${n}</span>`).join("")}</div>`).join("")}
+${checkButton("Проверить ступени")}`;
+$$(".blank",root).forEach(b=>b.onclick=()=>{
+b.dataset.v=+b.dataset.v%10+1;
+b.textContent=b.dataset.v;
+});
+$(".check",root).onclick=()=>{
+const good=rows.every((r,ri)=>r.every((n,ci)=>n!==null||+$(`.blank[data-r="${ri}"][data-c="${ci}"]`,root).dataset.v===expected[ri][ci]));
+good?complete("Все числа встали на места!"):mistake("Определи направление счёта в каждом ряду.");
+};
+};
+
+/* 11 */
+exercises.rhythm=root=>{
+const patterns=[[0,0,1],[0,1,0,1],[1,0,0,1]];
+let idx=0,input=[],accept=false,timers=[];
+const later=(f,t)=>timers.push(setTimeout(f,t));
+cleanups.push(()=>timers.forEach(clearTimeout));
+const symbol=v=>`<span class="${v?"long":"short"}"></span>`;
+const render=()=>{
+input=[];accept=false;
+root.innerHTML=`<div class="instruction">Ритм ${idx+1} / 3. Послушай и повтори.</div>
+<div class="rhythm" id="rhythm-sample"><button class="secondary" id="play-rhythm">Послушать ритм</button></div>
+<div class="options"><button class="option" id="tap-short">Короткий</button><button class="option" id="tap-long">Длинный</button></div>
+<div class="rhythm" id="rhythm-answer"></div><div class="feedback"></div>`;
+$("#play-rhythm",root).onclick=play;
+$("#tap-short",root).onclick=()=>tap(0);
+$("#tap-long",root).onclick=()=>tap(1);
+};
+const play=()=>{
+input=[];accept=false;
+const p=patterns[idx],display=$("#rhythm-sample",root);
+display.innerHTML=p.map(symbol).join("");
+p.forEach((v,i)=>later(()=>beep(v?240:520),i*500));
+later(()=>{display.innerHTML="<b>Теперь твоя очередь!</b>";accept=true},p.length*500+1800);
+};
+const tap=v=>{
+if(!accept)return mistake("Сначала послушай ритм.");
+const p=patterns[idx];
+if(v!==p[input.length]){
+input=[];$("#rhythm-answer",root).innerHTML="";
+return mistake("Ритм сбился. Начни сначала.");
+}
+input.push(v);
+$("#rhythm-answer",root).innerHTML=input.map(symbol).join("");
+if(input.length===p.length){
+accept=false;idx++;
+if(idx===3)complete("Все ритмы повторены!");
+else later(render,700);
+}
+};
+render();
+};
+
+/* 12 */
+exercises.categories=root=>{
+const words=[["ШАПКА","Одежда"],["ЛИСА","Животные"],["МЕТЕЛЬ","Признаки зимы"],["ВАРЕЖКИ","Одежда"],["ЗАЯЦ","Животные"],["ИНЕЙ","Признаки зимы"],["ШАРФ","Одежда"],["ОЛЕНЬ","Животные"],["МОРОЗ","Признаки зимы"]];
+const groups=["Животные","Одежда","Признаки зимы"];
+let idx=0;
+const render=()=>{
+const w=words[idx];
+root.innerHTML=`<div class="instruction">Слово ${idx+1} / 9. Выбери группу.</div>
+<div class="category">${w[0]}</div>
+<div class="options">${groups.map(g=>`<button class="option" data-group="${g}">${g}</button>`).join("")}</div><div class="feedback"></div>`;
+$$("[data-group]",root).forEach(b=>b.onclick=()=>{
+if(b.dataset.group!==w[1])return mistake("Это другая группа.");
+idx++;
+idx===words.length?ownWords():render();
+});
+};
+const ownWords=()=>{
+root.innerHTML=`<div class="instruction">Добавь своё слово в каждую группу.</div>
+<div class="word-inputs">
+<label>Животные<input id="own-animal" placeholder="Например, волк"></label>
+<label>Одежда<input id="own-clothes" placeholder="Например, пальто"></label>
+<label>Признаки зимы<input id="own-winter" placeholder="Например, снег"></label>
+</div>${checkButton("Открыть рощу")}`;
+$(".check",root).onclick=()=>{
+if(["#own-animal","#own-clothes","#own-winter"].every(s=>$(s,root).value.trim().length>=2))complete("Все слова разложены по группам!");
+else mistake("Заполни все три поля.");
+};
+};
+render();
+};
+
+/* 13 */
+exercises.hats=root=>{
+const items=[[1,1],[1,0],[0,1],[1,1],[0,0],[1,0],[0,1],[1,1],[0,0],[1,1],[0,1],[1,0]];
+const targets=[0,3,7,9],selected=new Set();
+root.innerHTML=`<div class="instruction">Выбери 4 шапки: ПОМПОН + ПОЛОСКА.</div>
+<div class="choice-grid">${items.map((v,i)=>`<button class="choice hat-tile" data-i="${i}">${hat(v[0],v[1])}</button>`).join("")}</div>
+${checkButton("Проверить шапки")}`;
+$$(".hat-tile",root).forEach(b=>b.onclick=()=>{
+const i=+b.dataset.i;
+selected.has(i)?selected.delete(i):selected.add(i);
+b.classList.toggle("selected",selected.has(i));
+});
+$(".check",root).onclick=()=>{
+if(selected.size===4&&targets.every(i=>selected.has(i)))complete("Все шапки найдены!");
+else mistake("У выбранной шапки должны быть оба признака.");
+};
+};
+
+/* 14 */
+exercises.balance=root=>{
+const rows=[{left:1,right:0},{left:2,right:0},{left:4,right:0},{left:3,right:0},{left:0,right:0}];
+const crystals=n=>Array.from({length:n},()=>'<span class="mini-crystal"></span>').join("");
+root.innerHTML=`<div class="instruction">Дополни каждую строку до 7 кристаллов.</div>
+<div id="balances"></div>${checkButton("Уравновесить")}`;
+const render=()=>{
+$("#balances",root).innerHTML=rows.map((r,i)=>`<div class="balance-row">
+<div><b>${r.left}</b><div>${crystals(r.left)}</div>${i===4?`<span class="counter"><button data-r="4" data-s="left" data-d="-1">−</button><button data-r="4" data-s="left" data-d="1">+</button></span>`:""}</div>
+<strong>+</strong>
+<div><b>${r.right}</b><div>${crystals(r.right)}</div><span class="counter"><button data-r="${i}" data-s="right" data-d="-1">−</button><button data-r="${i}" data-s="right" data-d="1">+</button></span></div>
+</div>`).join("");
+$$(".counter button",root).forEach(b=>b.onclick=()=>{
+const r=rows[+b.dataset.r],s=b.dataset.s;
+r[s]=Math.max(0,Math.min(7,r[s]+ +b.dataset.d));
+render();
+});
+};
+$(".check",root).onclick=()=>{
+rows.every(r=>r.left+r.right===7)?complete("Все чаши уравновешены!"):mistake("В каждой строке должно быть ровно 7.");
+};
+render();
+};
+
+/* 15 */
+exercises.riddles=root=>{
+const riddles=[
+["Белая · пушистая · быстро бегает",["ЗАЯЦ","ЛИСА","ЛОСЬ"],"ЗАЯЦ"],
+["Прозрачная · холодная · висит на крыше",["СОСУЛЬКА","СНЕГ","ЛУНА"],"СОСУЛЬКА"],
+["Маленькая · светит ночью · далеко в небе",["ЗВЕЗДА","ЛАМПА","СОЛНЦЕ"],"ЗВЕЗДА"],
+["Есть полозья · едет по снегу · не машина",["САНИ","ЛОДКА","АВТОБУС"],"САНИ"]
+];
+let idx=0;
+const render=()=>{
+const r=riddles[idx];
+root.innerHTML=`<div class="instruction">Загадка ${idx+1} / 4. Учти все три подсказки.</div>
+<div class="category" style="font-size:23px">${r[0]}</div>
+<div class="options">${r[1].map(a=>`<button class="option" data-answer="${a}">${a}</button>`).join("")}</div><div class="feedback"></div>`;
+$$("[data-answer]",root).forEach(b=>b.onclick=()=>{
+if(b.dataset.answer!==r[2])return mistake("Этот ответ подходит не ко всем подсказкам.");
+idx++;
+idx===4?complete("Все загадки решены!"):render();
+});
+};
+render();
+};
+
+/* 16 */
+exercises.perspective=root=>{
+const positions=["left","right","right","left"];
+let idx=0;
+const render=()=>{
+const side=positions[idx];
+root.innerHTML=`<div class="instruction">Горностай смотрит НА ТЕБЯ. Где фонарь относительно НЕГО?</div>
+<div class="perspective"><span class="person">🦦</span><span class="lantern ${side}">🏮</span></div>
+<div class="options"><button class="option" data-side="Слева">Слева от него</button><button class="option" data-side="Справа">Справа от него</button></div>
+<p class="hint">Его правая сторона — твоя левая.</p><div class="feedback"></div>`;
+$$("[data-side]",root).forEach(b=>b.onclick=()=>{
+const correct=side==="left"?"Справа":"Слева";
+if(b.dataset.side!==correct)return mistake("Посмотри с точки зрения горностая.");
+idx++;
+idx===4?complete("Все стороны определены!"):render();
+});
+};
+render();
+};
+
+/* 17 */
+exercises.hanoi=root=>{
+let pegs=[[2,1,0],[],[]],selected=null,moves=0;
+const render=()=>{
+root.innerHTML=`<div class="instruction">Перенеси башню на ПРАВЫЙ столбик.</div>
+<p>Ходов: ${moves}</p>
+<div class="hanoi">${pegs.map((p,i)=>`<button class="peg ${selected===i?"selected":""}" data-peg="${i}">${p.map(d=>`<span class="disk disk-${d}"></span>`).join("")}</button>`).join("")}</div>
+<div class="feedback"></div>`;
+$$(".peg",root).forEach(b=>b.onclick=()=>tap(+b.dataset.peg));
+};
+const tap=i=>{
+if(selected===null){
+if(!pegs[i].length)return mistake("Выбери столбик с деталью.");
+selected=i;return render();
+}
+if(selected===i){selected=null;return render()}
+const from=pegs[selected],to=pegs[i],disk=from.at(-1),top=to.at(-1);
+if(top!==undefined&&disk>top){
+selected=null;render();return mistake("Большую деталь нельзя класть на меньшую.");
+}
+from.pop();to.push(disk);moves++;selected=null;render();
+if(pegs[2].length===3)complete(`Башня перенесена за ${moves} ходов!`);
+};
+render();
+};
+
+/* 18 */
+exercises.route=root=>{
+root.innerHTML=`<div class="instruction">Веди линию: БАРСУК → 1 → 2 → 3 → ВЫХОД.</div>
+<canvas class="route-canvas"></canvas>
+<p class="hint">Красные линии — трещины. Их нужно обойти.</p>
+<button class="secondary" id="reset-route">Новый маршрут</button><div class="feedback"></div>`;
+const canvas=$("canvas",root),nodes=[[.1,.82,"Б"],[.26,.23,"1"],[.53,.72,"2"],[.77,.22,"3"],[.91,.8,"В"]];
+const cracks=[[.39,.42,.055],[.66,.48,.06],[.28,.62,.04]];
+let pts=[],progress=0,active=null,strokes=[];
+const redraw=fit(canvas,(ctx,w,h)=>{
+pts=nodes.map(n=>({x:n[0]*w,y:n[1]*h,label:n[2]}));
+ctx.clearRect(0,0,w,h);
+cracks.forEach(c=>{
+const x=c[0]*w,y=c[1]*h,r=c[2]*Math.min(w,h);
+ctx.strokeStyle="#d76469";ctx.lineWidth=6;
+ctx.beginPath();ctx.moveTo(x-r,y-r);ctx.lineTo(x+r,y+r);ctx.stroke();
+});
+pts.forEach((p,i)=>{
+ctx.fillStyle=i===0?"#d5a332":"#2c7e87";
+ctx.beginPath();ctx.arc(p.x,p.y,22,0,7);ctx.fill();
+ctx.fillStyle="#fff";ctx.font="bold 18px sans-serif";ctx.textAlign="center";ctx.fillText(p.label,p.x,p.y+6);
+});
+ctx.textAlign="left";ctx.strokeStyle="#d5a332";ctx.lineWidth=7;ctx.lineCap="round";
+strokes.forEach(s=>{
+if(s.length<2)return;
+ctx.beginPath();ctx.moveTo(s[0].x,s[0].y);
+s.slice(1).forEach(p=>ctx.lineTo(p.x,p.y));ctx.stroke();
+});
+});
+const reset=()=>{progress=0;active=null;strokes=[];redraw()};
+$("#reset-route",root).onclick=reset;
+multi(canvas,(id,p)=>{
+if(Math.hypot(p.x-pts[progress].x,p.y-pts[progress].y)>48){
+feedback("Начни у золотого круга.","bad");return;
+}
+active={id,stroke:[p]};strokes.push(active.stroke);
+},(id,p)=>{
+if(!active||active.id!==id)return;
+const hit=cracks.some(c=>Math.hypot(p.x-c[0]*canvas.width,p.y-c[1]*canvas.height)<c[2]*Math.min(canvas.width,canvas.height)+12);
+if(hit){errors++;reset();return feedback("Трещина! Начни маршрут сначала.","bad")}
+active.stroke.push(p);
+const next=progress+1;
+if(next<pts.length&&Math.hypot(p.x-pts[next].x,p.y-pts[next].y)<42)progress=next;
+redraw();
+if(progress===4)complete("Все фонари зажжены!");
+},id=>{if(active&&active.id===id)active=null});
+};
+
+/* 19 */
+exercises.analogy=root=>{
+const rounds=[0,90,180];
+let idx=0;
+const render=()=>{
+const answer=rounds[idx],opts=shuffle([{deg:answer,ok:true},{deg:(answer+90)%360},{deg:answer,m:true}]);
+root.innerHTML=`<div class="instruction">Знак ${idx+1} / 3. Найди ТОЧНО ТАКОЙ ЖЕ, как вверху.</div>
+<div class="sample"><b>Образец:</b>${corner(answer)}</div>
+<div class="choice-grid">${opts.map(o=>`<button class="choice analogy-option" data-ok="${!!o.ok}">${corner(o.deg,o.m)}</button>`).join("")}</div>
+<p class="hint">Сравни направление угла и место золотой точки. Ничего поворачивать не нужно.</p><div class="feedback"></div>`;
+$$(".analogy-option",root).forEach(b=>b.onclick=()=>{
+if(b.dataset.ok!=="true")return mistake("Этот знак отличается от образца.");
+idx++;
+idx===3?complete("Все одинаковые знаки найдены!"):render();
+});
+};
+render();
+};
+
+/* 20 */
+exercises.errors=root=>{
+const found=new Set();
+root.innerHTML=`<div class="instruction">Нажми на ошибку в каждом правиле.</div>
+<div class="error-grid">
+<div class="error-card" data-card="0"><b>Только бирюзовые</b><div>${["teal","teal","gold","teal"].map((c,i)=>`<button class="choice error-item" data-g="0" data-i="${i}" data-target="2">${crystal(c,"")}</button>`).join("")}</div></div>
+<div class="error-card" data-card="1"><b>Числа по порядку</b><div>${[1,2,4,3,5].map((n,i)=>`<button class="number-cell error-item" data-g="1" data-i="${i}" data-target="2">${n}</button>`).join("")}</div></div>
+<div class="error-card" data-card="2"><b>Помпон + полоска</b><div>${[[1,1],[1,1],[1,0]].map((v,i)=>`<button class="choice error-item" data-g="2" data-i="${i}" data-target="2">${hat(v[0],v[1])}</button>`).join("")}</div></div>
+<div class="error-card" data-card="3"><b>Фонари 1 → 2 → 3</b><div>${[1,3,2].map((n,i)=>`<button class="number-cell error-item" data-g="3" data-i="${i}" data-target="1">${n}</button>`).join("")}</div></div>
+</div><p>Найдено: <span id="error-count">0</span> / 4</p><div class="feedback"></div>`;
+$$(".error-item",root).forEach(b=>b.onclick=()=>{
+const g=+b.dataset.g;
+if(found.has(g))return;
+if(+b.dataset.i!==+b.dataset.target)return mistake("Этот элемент правилу соответствует.");
+found.add(g);
+b.classList.add("correct");
+$(`.error-card[data-card="${g}"]`,root).classList.add("found");
+$("#error-count",root).textContent=found.size;
+if(found.size===4)complete("Все четыре ошибки найдены!");
+});
+};
+
+$("#start-btn").onclick=()=>{
+if(Object.keys(state.stars).length===20)return show("final");
+const next=levels.findIndex((l,i)=>i<state.unlocked&&state.stars[i]==null);
+startLevel(next>=0?next:state.unlocked-1);
+};
+$("#map-home").onclick=()=>show("home");
+$("#game-map").onclick=()=>{cleanup();show("map")};
+$("#complete-map").onclick=()=>{cleanup();$("#complete").hidden=true;show("map")};
+$("#next").onclick=()=>{
+$("#complete").hidden=true;
+current===19?show("final"):startLevel(current+1);
+};
+$("#replay").onclick=()=>startLevel(current);
+$("#pause").onclick=()=>$("#pause-modal").hidden=false;
+$("#resume").onclick=()=>$("#pause-modal").hidden=true;
+$("#restart-level").onclick=()=>{$("#pause-modal").hidden=true;startLevel(current)};
+$("#reset").onclick=()=>{
+if(confirm("Удалить весь прогресс?")){
+state.unlocked=1;state.stars={};save();renderMap();
+}
+};
+$("#again").onclick=()=>{
+state.unlocked=1;state.stars={};save();show("home");
+};
+$$(".sound").forEach(b=>b.onclick=()=>{
+state.muted=!state.muted;save();
+b.textContent=state.muted?"🔇":"🔊";
+if(state.muted&&"speechSynthesis" in window)speechSynthesis.cancel();
+});
+$("#child-name").value=state.name||"";
+$("#child-name").oninput=e=>{state.name=e.target.value.slice(0,40);save()};
+$("#print").onclick=()=>{
+state.name=$("#child-name").value.trim();
+save();
+if(!state.name){
+alert("Напишите имя для диплома");
+$("#child-name").focus();
+return;
+}
+window.print();
+};
+
+updateHome();
+$$(".sound").forEach(b=>b.textContent=state.muted?"🔇":"🔊");
+})();
+</script>
+</body>
+</html>
